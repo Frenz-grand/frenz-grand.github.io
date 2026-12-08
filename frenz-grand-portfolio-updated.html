@@ -1,0 +1,1210 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Frenz Grand: bağımsız yazılım geliştirici. Valex Grand ile dostluk ve ortak teknoloji vizyonu; Frenz Software, ağ araçları ve dijital çözümler.">
+<title>Frenz Grand | Software & Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080b09;
+    --card: #0e1410;
+    --card2: #111914;
+    --green: #79f99a;
+    --green-dark: #35c96b;
+    --cyan: #55e8dc;
+    --text: #edf4ee;
+    --muted: #929d94;
+    --border: rgba(121,249,154,.13);
+    --mono: "JetBrains Mono", monospace;
+    --font: "Inter", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(53,201,107,.075), transparent 38%),
+        radial-gradient(ellipse at 85% 75%, rgba(85,232,220,.035), transparent 40%);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,11,9,.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 12px;
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    color: var(--green);
+    border: 0;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 95px;
+}
+
+.hero-content {
+    max-width: 790px;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font: 11px var(--mono);
+    letter-spacing: 1.4px;
+    margin-bottom: 28px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--green);
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    max-width: 690px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-top: 24px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    margin-top: 31px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 19px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: #071009;
+}
+
+.btn-primary:hover {
+    background: #a1ffb3;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.section {
+    padding: 95px 0;
+    border-top: 1px solid var(--border);
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-label {
+    font: 11px var(--mono);
+    color: var(--green);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    font-size: clamp(29px,4vw,40px);
+    letter-spacing: -1.7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 13px;
+    max-width: 650px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 22px;
+}
+
+.panel {
+    padding: 28px;
+    background: linear-gradient(145deg,#111812,#0b100d);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.panel h3 {
+    font-size: 17px;
+    margin-bottom: 17px;
+}
+
+.panel p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.info-list {
+    display: grid;
+    gap: 17px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.info-item span:first-child {
+    color: var(--muted);
+}
+
+.info-item span:last-child {
+    color: var(--green);
+    text-align: right;
+}
+
+.timeline {
+    display: grid;
+    gap: 18px;
+}
+
+.timeline-card {
+    position: relative;
+    padding: 25px 27px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.timeline-date {
+    color: var(--green);
+    font: 11px var(--mono);
+    margin-bottom: 15px;
+}
+
+.timeline-card h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.timeline-card h4 {
+    font-size: 12px;
+    color: var(--cyan);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.timeline-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(121,249,154,.4);
+}
+
+.project-banner {
+    height: 155px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at center,rgba(65,220,110,.15),transparent 60%),
+        #0d1710;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-logo {
+    color: var(--green);
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    text-shadow: 0 0 25px rgba(121,249,154,.2);
+}
+
+.project-body {
+    padding: 24px;
+}
+
+.project-status {
+    display: inline-block;
+    font: 9px var(--mono);
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 6px 9px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.project-body h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.project-body p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.tags {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.tags span {
+    font: 9px var(--mono);
+    color: #a9c8af;
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    background: rgba(121,249,154,.045);
+    border-radius: 4px;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--green);
+    font-size: 11px;
+    margin-top: 19px;
+}
+
+.faq-list {
+    display: grid;
+    gap: 12px;
+}
+
+.faq-item {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faq-question span {
+    color: var(--green);
+    font-size: 19px;
+    transition: .2s;
+}
+
+.faq-answer {
+    display: none;
+    color: var(--muted);
+    padding: 0 20px 20px;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.faq-item.active .faq-question span {
+    transform: rotate(45deg);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px;
+}
+
+.skill-card {
+    padding: 23px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: .25s;
+}
+
+.skill-card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+}
+
+.skill-card h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+}
+
+.blog-card {
+    padding: 23px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 9px;
+    transition: .25s;
+}
+
+.blog-card:hover {
+    border-color: rgba(121,249,154,.4);
+    transform: translateY(-3px);
+}
+
+.blog-category {
+    color: var(--green);
+    font: 10px var(--mono);
+}
+
+.blog-card h3 {
+    font-size: 15px;
+    margin: 16px 0 11px;
+}
+
+.blog-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.blog-link {
+    display: inline-block;
+    margin-top: 17px;
+    color: var(--green);
+    font-size: 11px;
+}
+
+.contact-box {
+    text-align: center;
+    padding: 50px 25px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: radial-gradient(ellipse at top,rgba(65,220,110,.09),transparent 65%),var(--card);
+}
+
+.contact-box h2 {
+    font-size: clamp(27px,4vw,39px);
+    letter-spacing: -1.5px;
+}
+
+.contact-box p {
+    max-width: 570px;
+    margin: 17px auto 25px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer-inner span {
+    color: var(--green);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(17px);
+    transition: .65s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:900px) {
+    .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: #0b100d;
+        border-bottom: 1px solid var(--border);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2.5px;
+    }
+
+    .section {
+        padding: 72px 0;
+    }
+
+    .project-grid,
+    .skills-grid,
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="#home" class="logo">FRENZ<span>.</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Ana Sayfa</a>
+            <a href="#about">Hakkımda</a>
+            <a href="#experience">Deneyim</a>
+            <a href="#education">Eğitim</a>
+            <a href="#duo">Duo</a>
+            <a href="#projects">Projeler</a>
+            <a href="#faq">Soru & Cevap</a>
+            <a href="#skills">Yetenekler</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">İletişim</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content reveal">
+            <div class="hero-label">
+                <span class="dot"></span>
+                SOFTWARE DEVELOPMENT & TECHNOLOGY
+            </div>
+
+            <h1>Merhaba, Ben <span>Frenz.</span></h1>
+
+            <p>
+                Yazılım geliştirme, web teknolojileri ve dijital araçlar üzerine
+                çalışan bağımsız bir geliştiriciyim. Günlük hayatta karşılaşılan
+                ihtiyaçlara yönelik kullanışlı, erişilebilir ve işlevsel yazılımlar
+                geliştirmeye odaklanıyorum.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Projelerimi Gör</a>
+                <a href="#contact" class="btn btn-outline">İletişime Geç</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="section-label">HAKKIMDA</div>
+            <h2>Teknolojiye olan merakım.</h2>
+            <p>Yazılım geliştirme ve dijital ürünler üzerine çalışma yaklaşımım.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="panel reveal">
+                <h3>Ben kimim?</h3>
+                <p>
+                    Frenz Grand, bağımsız yazılım geliştirme ve teknoloji
+                    çalışmaları yürüten bir geliştirici kimliğidir.
+                    <br><br>
+                    Özellikle günlük kullanımda karşılığı olan dijital araçlar,
+                    web tabanlı platformlar, ağ yardımcıları ve metin işleme
+                    sistemleri üzerine çalışıyorum.
+                    <br><br>
+                    Amacım; insanların günlük dijital işlerini kolaylaştıran,
+                    anlaşılır ve gerçekten kullanılabilir yazılımlar ortaya çıkarmak.
+                </p>
+            </div>
+
+            <div class="panel reveal">
+                <h3>Profil Bilgileri</h3>
+                <div class="info-list">
+                    <div class="info-item"><span>Kimlik</span><span>Frenz Grand</span></div>
+                    <div class="info-item"><span>Odak Alanı</span><span>Software Development</span></div>
+                    <div class="info-item"><span>Proje</span><span>Frenz Software</span></div>
+                    <div class="info-item"><span>Çalışma</span><span>Independent</span></div>
+                    <div class="info-item"><span>Durum</span><span>Project Development</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="experience">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="section-label">DENEYİM</div>
+            <h2>Gelişim sürecim.</h2>
+            <p>Yazılım ve teknoloji alanlarında yürüttüğüm bağımsız çalışmalar.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-card reveal">
+                <div class="timeline-date">GÜNÜMÜZ</div>
+                <h3>Frenz Software</h3>
+                <h4>Independent Project Development</h4>
+                <p>
+                    Ağ, metin ve yardımcı araçları tek platformda bir araya
+                    getiren Frenz Software projesi üzerinde çalışıyorum.
+                    Kullanıcıların günlük ihtiyaçlarını karşılayan pratik
+                    dijital çözümler geliştirmeyi hedefliyorum.
+                </p>
+            </div>
+
+            <div class="timeline-card reveal">
+                <div class="timeline-date">SÜREKLİ GELİŞİM</div>
+                <h3>Software & Web Technologies</h3>
+                <h4>Research & Development</h4>
+                <p>
+                    Web teknolojileri, kullanıcı arayüzleri, dijital araçlar
+                    ve yazılım geliştirme yaklaşımları üzerine araştırmalar
+                    ve uygulamalı çalışmalar gerçekleştiriyorum.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="education">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="section-label">EĞİTİM</div>
+            <h2>Öğrenmeye devam.</h2>
+            <p>Teknolojik gelişmeleri takip etmek ve yeni yetenekler kazanmak.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-card reveal">
+                <div class="timeline-date">SÜREKLİ</div>
+                <h3>Web Teknolojileri</h3>
+                <h4>Uygulamalı Öğrenme</h4>
+                <p>
+                    Web geliştirme, kullanıcı arayüzleri, modern tarayıcı
+                    teknolojileri ve web tabanlı uygulamalar üzerine
+                    çalışmalar gerçekleştiriyorum.
+                </p>
+            </div>
+
+            <div class="timeline-card reveal">
+                <div class="timeline-date">SÜREKLİ</div>
+                <h3>Yazılım & Dijital Ürün Geliştirme</h3>
+                <h4>Araştırma & Pratik</h4>
+                <p>
+                    Kullanıcı ihtiyaçlarını analiz etme, problem çözme,
+                    işlevsel araçlar geliştirme ve ürünlerin kullanılabilirliğini
+                    iyileştirme üzerine kendimi geliştiriyorum.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="duo">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="section-label">FRENZ GRAND × VALEX GRAND</div>
+            <h2>İki geliştirici, ortak bir vizyon.</h2>
+            <p>Teknoloji etrafında birleşen bir dostluk, kardeşlik ve birlikte üretme yolculuğu.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="panel reveal">
+                <h3>Dostluktan doğan bir duo.</h3>
+                <p>
+                    Frenz Grand ve Valex Grand arasındaki bağ yalnızca proje ortaklığından ibaret değil.
+                    Birbirine güvenen, fikir alışverişi yapan, teknik konularda birbirini destekleyen
+                    ve birlikte üretmekten güç alan iki yakın dostuz; birbirimizi kardeş olarak görüyoruz.
+                    <br><br>
+                    Farklı ilgi ve uzmanlık alanlarımızı ortak bir teknoloji vizyonunda buluşturuyoruz.
+                    Amacımız fikirleri gerçek ürünlere dönüştürmek, karşılaştığımız problemleri birlikte
+                    çözmek ve insanların gerçekten kullanabileceği projeler geliştirmek.
+                </p>
+            </div>
+
+            <div class="panel reveal">
+                <h3>Farklı alanlar, ortak hedef.</h3>
+                <div class="info-list">
+                    <div class="info-item"><span>Frenz Grand</span><span>Web & Dijital Araçlar</span></div>
+                    <div class="info-item"><span>Valex Grand</span><span>Yazılım & Sistem Mimarisi</span></div>
+                    <div class="info-item"><span>Ortak nokta</span><span>Üretim & Araştırma</span></div>
+                    <div class="info-item"><span>Bağ</span><span>Dostluk & Kardeşlik</span></div>
+                    <div class="info-item"><span>Hedef</span><span>Gerçek Teknoloji Ürünleri</span></div>
+                </div>
+                <a class="project-link" href="https://valex-grand.github.io/" target="_blank" rel="noopener noreferrer">Valex Grand portföyünü ziyaret et ↗</a>
+            </div>
+        </div>
+
+        <div class="project-grid" style="margin-top:20px;">
+            <article class="project-card reveal">
+                <div class="project-banner">
+                    <div class="project-logo">FRENZ.</div>
+                </div>
+                <div class="project-body">
+                    <span class="project-status">FRENZ GRAND</span>
+                    <h3>Web & Dijital Çözümler</h3>
+                    <p>Frenz Grand; web projeleri, günlük kullanımda işe yarayan ağ ve metin araçları, yardımcı uygulamalar ve kullanıcı odaklı dijital ürünler üzerine yoğunlaşır.</p>
+                    <div class="tags">
+                        <span>WEB</span>
+                        <span>NETWORK TOOLS</span>
+                        <span>DIGITAL PRODUCTS</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-banner">
+                    <div class="project-logo">VALEX.</div>
+                </div>
+                <div class="project-body">
+                    <span class="project-status">VALEX GRAND</span>
+                    <h3>Yazılım & Sistem Teknolojileri</h3>
+                    <p>Valex Grand; Go, Rust ve Python ile yazılım geliştirme, sistem mimarisi, ağ teknolojileri ve siber güvenlik alanlarında projeler üretir.</p>
+                    <div class="tags">
+                        <span>GO</span>
+                        <span>RUST</span>
+                        <span>PYTHON</span>
+                        <span>SECURITY</span>
+                    </div>
+                    <a class="project-link" href="https://valex-grand.github.io/" target="_blank" rel="noopener noreferrer">Valex Grand ↗</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="section-label">PROJELER</div>
+            <h2>Üzerinde çalıştığım projeler.</h2>
+            <p>Bağımsız olarak geliştirdiğim dijital ürünler ve teknoloji çalışmaları.</p>
+        </div>
+
+        <div class="project-grid">
+
+            <article class="project-card reveal">
+                <div class="project-banner">
+                    <div class="project-logo">FRENZ.</div>
+                </div>
+                <div class="project-body">
+                    <span class="project-status">ACTIVE PROJECT</span>
+                    <h3>Frenz Software</h3>
+                    <p>
+                        Günlük kullanımda işe yarayan ağ, metin ve yardımcı
+                        araçları tek bir yerde toplamak için hazırladığım
+                        bağımsız bir projedir. Farklı ihtiyaçlara yönelik
+                        pratik dijital araçları tek platform üzerinden
+                        erişilebilir hale getirmeyi amaçlar.
+                    </p>
+                    <div class="tags">
+                        <span>NETWORK</span>
+                        <span>TEXT TOOLS</span>
+                        <span>UTILITIES</span>
+                        <span>WEB</span>
+                    </div>
+                    <a class="project-link" href="https://frenz-software.higgsfield.app/" target="_blank" rel="noopener noreferrer">Projeye Git ↗</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-banner">
+                    <div class="project-logo">NET.</div>
+                </div>
+                <div class="project-body">
+                    <span class="project-status">DEVELOPMENT AREA</span>
+                    <h3>Network Utilities</h3>
+                    <p>
+                        Ağ bağlantıları, DNS sorguları, SSL sertifikaları
+                        ve internet altyapısıyla ilgili günlük kontrolleri
+                        kolaylaştırmaya yönelik araç geliştirme çalışmaları.
+                    </p>
+                    <div class="tags">
+                        <span>NETWORK</span>
+                        <span>DNS</span>
+                        <span>SSL</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-banner">
+                    <div class="project-logo">TEXT.</div>
+                </div>
+                <div class="project-body">
+                    <span class="project-status">TOOL CATEGORY</span>
+                    <h3>Text Utilities</h3>
+                    <p>
+                        Metin düzenleme, biçimlendirme, dönüştürme ve
+                        içerik işleme gibi günlük işlemleri kolaylaştıran
+                        yardımcı araçlar.
+                    </p>
+                    <div class="tags">
+                        <span>TEXT PROCESSING</span>
+                        <span>FORMAT</span>
+                        <span>UTILITIES</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-banner">
+                    <div class="project-logo">LAB.</div>
+                </div>
+                <div class="project-body">
+                    <span class="project-status">EXPERIMENTAL</span>
+                    <h3>Developer Utilities</h3>
+                    <p>
+                        Geliştiricilerin günlük iş akışlarını kolaylaştıran,
+                        hızlı erişilebilir ve pratik yardımcı araçlar
+                        üzerine deneysel çalışmalar.
+                    </p>
+                    <div class="tags">
+                        <span>DEVELOPER TOOLS</span>
+                        <span>PRODUCTIVITY</span>
+                        <span>EXPERIMENTS</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="faq">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="section-label">SORU & CEVAP</div>
+            <h2>Merak ettiklerin.</h2>
+            <p>Frenz Grand ve geliştirdiği projeler hakkında sıkça sorulan sorular.</p>
+        </div>
+
+        <div class="faq-list reveal">
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Frenz Grand kimdir?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Frenz Grand, bağımsız yazılım geliştirme ve teknoloji
+                    alanlarında çalışmalar yürüten bir geliştirici kimliğidir.
+                    Kullanışlı dijital ürünler ve günlük ihtiyaçlara yönelik
+                    yazılımlar geliştirmeye odaklanır.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Valex Grand ile ilişkiniz nedir?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Valex Grand ile aramızda güçlü bir dostluk ve kardeşlik bağı var.
+                    Aynı zamanda teknoloji ve yazılım alanlarında fikir alışverişi yapan,
+                    birbirini destekleyen ve birlikte projeler geliştirmeyi seven bir duo'yuz.
+                    Frenz Grand daha çok web projeleri ve günlük dijital araçlara odaklanırken,
+                    Valex Grand yazılım mühendisliği, sistem mimarisi, Go, Rust, Python,
+                    ağ teknolojileri ve siber güvenlik alanlarında çalışır.
+                    <a href="https://valex-grand.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--green);">Valex Grand portföyü ↗</a>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Frenz Software nedir?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Frenz Software, günlük kullanımda işe yarayan ağ,
+                    metin ve yardımcı araçları tek bir yerde toplamak için
+                    hazırladığım bağımsız bir projedir.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Frenz Software hangi araçları içeriyor?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Platformun odak noktası ağ yardımcıları, metin işleme
+                    araçları ve günlük kullanımda ihtiyaç duyulan çeşitli
+                    dijital yardımcı uygulamalardır.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Neden tek bir platform altında toplanıyor?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Farklı web sitelerine veya uygulamalara geçiş yapmadan,
+                    ihtiyaç duyulan yardımcı araçlara tek bir noktadan
+                    ulaşabilmek kullanıcı deneyimini kolaylaştırır.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Yeni projeler geliştirilecek mi?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Evet. Frenz Grand kimliği altında yeni yazılım fikirleri,
+                    deneysel çalışmalar ve bağımsız dijital ürünler
+                    geliştirilmesi hedeflenmektedir.
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="skills">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="section-label">YETENEKLER</div>
+            <h2>Teknik alanlarım.</h2>
+            <p>Üzerinde çalıştığım teknoloji ve geliştirme alanları.</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <h3>Web Development</h3>
+                <p>Web tabanlı uygulamalar, arayüz geliştirme ve modern web teknolojileri.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Network Technologies</h3>
+                <p>Ağ sistemleri, bağlantı kontrolleri ve internet teknolojileri.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Text Processing</h3>
+                <p>Metin düzenleme, dönüştürme ve veri işleme araçları.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>UI / UX</h3>
+                <p>Kullanıcı deneyimi, arayüz tasarımı ve erişilebilirlik.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Digital Tools</h3>
+                <p>Günlük kullanım için yardımcı uygulamalar ve dijital araçlar.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Problem Solving</h3>
+                <p>Gerçek ihtiyaçları analiz etme ve işlevsel yazılım çözümleri geliştirme.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="blog">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div class="section-label">BLOG</div>
+            <h2>Düşünceler & yazılar.</h2>
+            <p>Yazılım, teknoloji ve dijital ürün geliştirme üzerine içerikler.</p>
+        </div>
+
+        <div class="blog-grid">
+
+            <article class="blog-card reveal">
+                <div class="blog-category">NETWORK TECHNOLOGIES</div>
+                <h3>DNS Nasıl Çalışır?</h3>
+                <p>
+                    Alan adlarının IP adreslerine dönüştürülmesi ve
+                    DNS sisteminin internet altyapısındaki rolü.
+                </p>
+                <a href="#contact" class="blog-link">Yakında ↗</a>
+            </article>
+
+            <article class="blog-card reveal">
+                <div class="blog-category">SOFTWARE DEVELOPMENT</div>
+                <h3>Günlük Araçların Önemi</h3>
+                <p>
+                    Küçük dijital yardımcıların günlük iş akışını
+                    nasıl daha pratik hale getirebildiği.
+                </p>
+                <a href="#contact" class="blog-link">Yakında ↗</a>
+            </article>
+
+            <article class="blog-card reveal">
+                <div class="blog-category">DIGITAL PRODUCTS</div>
+                <h3>Bir Yazılım Ürünü Nasıl Geliştirilir?</h3>
+                <p>
+                    Bir fikrin analiz edilmesinden kullanıcıların
+                    erişebileceği gerçek bir ürüne dönüşmesine kadar.
+                </p>
+                <a href="#contact" class="blog-link">Yakında ↗</a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container">
+        <div class="contact-box reveal">
+            <div class="section-label">İLETİŞİM</div>
+            <h2>Benimle iletişime geç.</h2>
+            <h3 style="font-size:19px;margin-top:13px;">Bir projen mi var?</h3>
+            <p>
+                Yazılım geliştirme, dijital ürünler, teknoloji fikirleri
+                veya olası iş birlikleri hakkında iletişim kurmak için
+                aşağıdaki kanallardan ulaşabilirsin.
+            </p>
+
+            <div class="contact-links">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub ↗</a>
+                <a href="mailto:contact@example.com" class="btn btn-outline">E-posta ↗</a>
+                <a href="https://frenz-software.higgsfield.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Frenz Software ↗</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>© <span id="year"></span> Frenz Grand — Tüm hakları saklıdır.</div>
+        <div>Independent Software Development <span>·</span> Technology</div>
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+    menuBtn.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+});
+
+document.querySelectorAll(".faq-question").forEach(question => {
+    question.addEventListener("click", () => {
+        const item = question.parentElement;
+        item.classList.toggle("active");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
